@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | News homepage</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    body{
+      margin: 0;
+      padding: 0;
+      
+    }
+    .container{
+   
+      padding: 20px;
+     
+    }
+    .content{
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      height: 30px;
+
+
+    }
+    .content img {
+      margin-left: 50px;
+      
+
+    }
+    header{
+      display: flex;
+      gap: 10px;
+      margin-right: 190px;
+    }
+   
+     
+  
+    .box1 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 20px;
+  min-width: 1300px;
+  height: 500px;
+  margin: 40px auto;
+  margin-left: 100px;
+}
+
+.box1 {
+  grid-column: 1 / 3;
+}
+
+.box2 {
+  grid-column: 3 / 4;
+  grid-row: 1 / 3;
+  background: #00001a;
+  width: 300px;
+  height: 550px;
+}
+header span:hover{
+  color: chocolate;
+  cursor: pointer;
+}
+header span{
+  transition: color 0.3s ease;
+}
+
+
+.text {
+  width: 300px;
+  grid-column: 1 / 2;
+font-weight:900;
+font-family: sans-serif;
+font-size: 28px;
+margin-top: -40px;
+}
+
+.text2 {
+  grid-column: 2 / 3;
+  font-size: 40;
+  color: rgb(157, 157, 157);
+  line-height: 20px;
+}
+.text2 button{
+  background-color: hsl(5, 85%, 63%) ;
+  color: #00001a;
+  width: 155px;
+  height: 38px;
+  border: none;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-weight: bolder;
+}
+button:hover{
+  background-color: gainsboro;
+  transform: 1;
+}
+
+
+.left{
+  margin-left: 45px;
+  height: 100px;
+}
+.right{
+  margin-right: -30px;
+}
+.line1{
+  color: white;
+  padding: 20px;
+}
+.content2{
+  display: flex;
+  gap: 30px;
+  margin-top: 100px;
+  margin-left: 140px;
+}
+
+.card1{
+  display: flex;
+  gap: 15px;
+  width: 350px;
+  font-family: Arial, sans-serif;
+}
+
+.card1 img{
+  width: 100px;
+  height: 130px;
+
+}
+
+.card1 h1{
+  color: rgb(157, 157, 157);
+  margin: 0;
+}
+
+.card1 h3{
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+.card1 p{
+  font-size: 14px;
+  color: rgb(120,120,120);
+}
+.card-text{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.burger {
+  display: none;
+  cursor: pointer;
+}
+
+/* mobile menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 70%;
+  height: 100vh;
+  background: white;
+  padding: 30px;
+  transition: 0.3s ease;
+  z-index: 1000;
+}
+
+.mobile-menu nav {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 80px;
+  font-size: 20px;
+}
+
+.mobile-menu a {
+  text-decoration: none;
+  color: black;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  header {
+    display: none;
+  }
+
+  .burger {
+    display: block;
+  }
+}
+
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="content">
+       <div class="left">
+      <img src="assets/images/logo.svg">
+    </div>
+    <div class="right">
+      <header>
+        <span>  Home</span>
+        <span>  New</span>
+        <span>  Popular</span>
+        <span>  Trending</span>
+        <span>Categories</span>
+      </header>
+    </div>
+    </div>
+    <!-- Burger -->
+<img 
+  src="assets/images/icon-menu.svg" 
+  class="burger" 
+  onclick="openMenu()"
+>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <img 
+    src="assets/images/icon-menu-close.svg" 
+    class="close" 
+    onclick="closeMenu()"
+  >
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">New</a>
+    <a href="#">Popular</a>
+    <a href="#">Trending</a>
+    <a href="#">Categories</a>
+  </nav>
+</div>
+
+   
+    <div class="top">
+      <div class="box1"><img style="object-fit: contain;" src="assets/images/image-web-3-desktop.jpg"></div>
+      <div class="box2">
+        <div class="line1">
+           <h1 style="color:  hsl(35, 77%, 62%); font-family: Arial, Helvetica, sans-serif;">  New </h1>
+        <h3>Hydrogen VS Electric Cars</h3>
+        <p style="border-bottom: 1px solid  rgb(157, 157, 157); padding-bottom: 10px; width: 250px;   color: rgb(157, 157, 157); font-size: small;">Will hydrogen-fueled cars ever catch up to EVs?</p>
+        </div>
+        <div class="line1">
+          <h3>  The Downsides of AI Artistry</h3>
+        <p style="border-bottom: 1px solid  rgb(157, 157, 157); padding-bottom: 10px; width: 250px;   color: rgb(157, 157, 157); font-size: small;">  What are the possible adverse effects of on-demand AI image generation?</p>
+        </div>
+        <div class="line1">
+          <h3>Is VC Funding Drying Up?</h3>
+        <p style="border-bottom: 1px solid  rgb(157, 157, 157); padding-bottom: 10px; width: 250px;   color: rgb(157, 157, 157); font-size: small;">  Private funding by VC firms is down 50% YOY. We take a look at what that means.</p>
+        </div>
+        
+       
+      </div>
+      <div class="text"><h1>  The Bright Future of Web 3.0?</h1></div>
+      <div class="text2">
+        <p>We dive into the next evolution of the web that<br> claims to put the power of the platforms back <br>into the hands of the people. 
+  But is it really<br> fulfilling its promise?</p>
+  <button>READ  MORE</button>
+</div>
+  </div>
+  <div class="content2">
+   <div class="card1">
+  <img src="assets/images/image-retro-pcs.jpg" alt="">
+  <div class="card-text">
+    <h1  style="color:hsl(5, 85%, 63%) ;">01</h1>
+    <h3>Reviving Retro PCs</h3>
+    <p>What happens when old PCs are given modern upgrades?</p>
+  </div>
+</div>
+
+    <div class="card1">
+  <img src="assets/images/image-top-laptops.jpg" alt="">
+  <div class="card-text">
+    <h1 style="color:hsl(5, 85%, 63%) ;">02</h1>
+    <h3>Top 10 Laptops of 2022</h3>
+    <p>Our best picks for various needs and budgets.</p>
+  </div>
+</div>
+
+     <div class="card1">
+  <img src="assets/images/image-gaming-growth.jpg" alt="">
+  <div class="card-text">
+    <h1  style="color:hsl(5, 85%, 63%) ;">03</h1>
+    <h3>Top 10 Laptops of 2022</h3>
+    <p>Our best picks for various needs and budgets.</p>
+  </div>
+</div>
+
+  </div>
+   </div>
+  <script>
+  const menu = document.getElementById("mobileMenu");
+
+  function openMenu() {
+    menu.style.right = "0";
+  }
+
+  function closeMenu() {
+    menu.style.right = "-100%";
+  }
+</script>
+
+</body>
+</html>
